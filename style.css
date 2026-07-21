@@ -1,0 +1,176 @@
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background: #f0f2f5;
+    color: #333;
+}
+
+.container {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 480px;
+    width: 100%;
+}
+
+h1 {
+    margin: 0 0 15px 0;
+    font-size: 1.8rem;
+    color: #1a1a1a;
+}
+
+.top-bar {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+select {
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-weight: 600;
+}
+
+.status-box {
+    margin-bottom: 15px;
+    font-weight: 600;
+    color: #4a5568;
+    height: 24px;
+    text-align: center;
+}
+
+/* 9x9 Board Layout */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    grid-template-rows: repeat(9, 1fr);
+    gap: 1px;
+    background-color: #cbd5e1;
+    border: 3px solid #1e293b;
+    border-radius: 4px;
+    overflow: hidden;
+    width: 360px;
+    height: 360px;
+}
+
+.cell {
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.15s ease;
+}
+
+/* Thick 3x3 Block Borders */
+.cell[data-col="2"], .cell[data-col="5"] {
+    border-right: 2px solid #1e293b;
+}
+
+.cell[data-row="2"], .cell[data-row="5"] {
+    border-bottom: 2px solid #1e293b;
+}
+
+/* Highlight states */
+.cell.given {
+    background-color: #f1f5f9;
+    color: #0f172a;
+}
+
+.cell.user-entered {
+    color: #2563eb;
+}
+
+.cell.selected {
+    background-color: #bfdbfe !important;
+}
+
+.cell.highlighted {
+    background-color: #eff6ff;
+}
+
+.cell.same-number {
+    background-color: #dbeafe;
+}
+
+.cell.error {
+    background-color: #fecaca !important;
+    color: #dc2626;
+}
+
+/* Numpad Styling */
+.numpad {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    width: 360px;
+    margin-top: 15px;
+}
+
+.num-btn {
+    padding: 10px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    cursor: pointer;
+    color: #334155;
+    transition: all 0.1s;
+}
+
+.num-btn:hover {
+    background: #e2e8f0;
+}
+
+.erase-btn {
+    grid-column: span 2;
+    background-color: #f1f5f9;
+}
+
+/* General Buttons */
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    width: 360px;
+}
+
+button {
+    flex: 1;
+    padding: 10px;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.primary-btn { background: #2563eb; color: white; }
+.primary-btn:hover { background: #1d4ed8; }
+
+.secondary-btn { background: #e2e8f0; color: #1e293b; }
+.secondary-btn:hover { background: #cbd5e1; }
+
+.accent-btn { background: #059669; color: white; }
+.accent-btn:hover { background: #047857; }
+
+.danger-btn { background: #ef4444; color: white; }
+.danger-btn:hover { background: #dc2626; }
